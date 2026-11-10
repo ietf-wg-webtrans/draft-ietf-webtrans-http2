@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-03T04:58:38.199695+00:00",
+  "timestamp": "2026-11-10T05:40:38.873500+00:00",
   "repo": "ietf-wg-webtrans/draft-ietf-webtrans-http2",
   "labels": [
     {
@@ -12415,7 +12415,7 @@
       "labels": [],
       "body": "Explain that the `WebTransport-Init` header field only includes initial stream data limits because a WT_MAX_STREAM_DATA capsule can only be sent once its stream exists, while session-level limits can be sent as WT_MAX_DATA and WT_MAX_STREAMS capsules along with the request or response.\n\nFixes #194\n",
       "createdAt": "2026-11-02T10:03:43Z",
-      "updatedAt": "2026-11-02T21:07:20Z",
+      "updatedAt": "2026-11-09T06:50:28Z",
       "baseRepository": "ietf-wg-webtrans/draft-ietf-webtrans-http2",
       "baseRefName": "main",
       "baseRefOid": "9d820ff183477d78d93d604035032742a9a007ad",
@@ -12429,7 +12429,21 @@
         "oid": "8e7f136bd36bcac7e7f2747cd91202a63f9ab5e1"
       },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDODnOl888AAAABWwwEKQ",
+          "commit": {
+            "abbreviatedOid": "3bf7e85"
+          },
+          "author": "martinthomson",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-09T06:50:27Z",
+          "updatedAt": "2026-11-09T06:50:27Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 205,

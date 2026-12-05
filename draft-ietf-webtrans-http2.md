@@ -455,7 +455,9 @@ WT_STREAMS_BLOCKED capsule before sending a WT_MAX_DATA, WT_MAX_STREAM_DATA,
 or WT_MAX_STREAMS capsule; doing so could result in the sender being blocked
 for at least an entire round trip.  Endpoints SHOULD send flow control credit
 as they consume data or close streams (similar to the mechanism used in QUIC,
-see {{Section 4.2 of !RFC9000}}).
+see {{Section 4.2 of !RFC9000}}).  Closing a stream does not always release
+everything an implementation maintains for it, so endpoints need to account for
+that state before granting more credit (see {{Section 6 of OVERVIEW}}).
 
 Because flow control in WebTransport is hop-by-hop and does not provide an
 end-to-end signal, intermediaries MUST consume flow control signals and express

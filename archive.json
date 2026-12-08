@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T05:26:49.091296+00:00",
+  "timestamp": "2026-12-08T09:29:51.960422+00:00",
   "repo": "ietf-wg-webtrans/draft-ietf-webtrans-http2",
   "labels": [
     {
@@ -12598,7 +12598,7 @@
       "labels": [],
       "body": "Removes the Examples section, as agreed at IETF 127. Nothing else in the document refers to it.\n\nFixes #206\n",
       "createdAt": "2026-12-05T07:58:23Z",
-      "updatedAt": "2026-12-05T07:58:24Z",
+      "updatedAt": "2026-12-07T21:57:14Z",
       "baseRepository": "ietf-wg-webtrans/draft-ietf-webtrans-http2",
       "baseRefName": "main",
       "baseRefOid": "06d06a06396a4939becaabed0ecafbec4bf15f2f",
@@ -12610,7 +12610,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDODnOl888AAAABc1tbOA",
+          "commit": {
+            "abbreviatedOid": "1b2ff6d"
+          },
+          "author": "martinthomson",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-07T21:57:14Z",
+          "updatedAt": "2026-12-07T21:57:14Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 209,

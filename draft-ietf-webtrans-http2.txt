@@ -5,7 +5,7 @@
 WEBTRANS                                                     A. Frindell
 Internet-Draft                                                      Meta
 Intended status: Standards Track                              E. Kinnear
-Expires: 6 May 2027                                             T. Pauly
+Expires: 20 June 2027                                           T. Pauly
                                                               Apple Inc.
                                                               M. Thomson
                                                                  Mozilla
@@ -13,7 +13,7 @@ Expires: 6 May 2027                                             T. Pauly
                                                                   Google
                                                                   G. Xie
                                                                     Meta
-                                                         2 November 2026
+                                                        17 December 2026
 
 
                         WebTransport over HTTP/2
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -112,19 +112,18 @@ Table of Contents
      6.13. WT_DRAIN_SESSION Capsule
      6.14. Capsule Ordering and Reliability
    7.  Requirements on TLS Usage
-   8.  Examples
-   9.  Considerations for Future Versions
-     9.1.  Draft Versions
-   10. Security Considerations
-   11. IANA Considerations
-     11.1.  Upgrade Token Registration
-     11.2.  HTTP/2 SETTINGS Parameter Registration
-     11.3.  HTTP/2 Error Code Registration
-     11.4.  Capsule Types
-     11.5.  HTTP Header Field Name
-   12. References
-     12.1.  Normative References
-     12.2.  Informative References
+   8.  Considerations for Future Versions
+     8.1.  Draft Versions
+   9.  Security Considerations
+   10. IANA Considerations
+     10.1.  Upgrade Token Registration
+     10.2.  HTTP/2 SETTINGS Parameter Registration
+     10.3.  HTTP/2 Error Code Registration
+     10.4.  Capsule Types
+     10.5.  HTTP Header Field Name
+   11. References
+     11.1.  Normative References
+     11.2.  Informative References
    Appendix A.  Use with Other HTTP Versions
    Acknowledgments
    Index
@@ -181,7 +180,7 @@ Table of Contents
    need to send any value to indicate support for WebTransport; clients
    indicate support for WebTransport by using the "webtransport" upgrade
    token in CONNECT requests establishing WebTransport sessions (see
-   Section 11.1).
+   Section 10.1).
 
    A client initiates a WebTransport session by sending an extended
    CONNECT request [RFC8441].  If the server accepts the request, a
@@ -192,7 +191,7 @@ Table of Contents
    _Session ID_, is used to uniquely identify a given WebTransport
    session within the connection.  WebTransport using HTTP/2 uses
    extended CONNECT with the webtransport HTTP Upgrade Token
-   (Section 11.1).  This Upgrade Token uses the Capsule Protocol as
+   (Section 10.1).  This Upgrade Token uses the Capsule Protocol as
    defined in [HTTP-DATAGRAM].
 
    After the session is established, endpoints exchange WebTransport
@@ -272,7 +271,7 @@ Table of Contents
 
    In order to create a new WebTransport session, a client can send an
    HTTP CONNECT request.  The :protocol pseudo-header field ([RFC8441])
-   MUST be set to webtransport (Section 11.1).  The :scheme field MUST
+   MUST be set to webtransport (Section 10.1).  The :scheme field MUST
    be https.  Both the :authority and the :path value MUST be set; those
    fields indicate the desired WebTransport server.  In a Web context,
    the request MUST include an Origin header field [ORIGIN] that
@@ -444,7 +443,7 @@ Table of Contents
 4.3.1.  Flow Control SETTINGS
 
    Initial flow control limits can be exchanged via HTTP/2 SETTINGS
-   (Section 11.2) by providing non-zero values for
+   (Section 10.2) by providing non-zero values for
 
    *  WT_MAX_DATA via SETTINGS_WT_INITIAL_MAX_DATA
 
@@ -1283,85 +1282,7 @@ Table of Contents
    that meets neither, the server MUST treat the request as malformed,
    as specified in Section 8.1.1 of [HTTP2].
 
-8.  Examples
-
-   An example of negotiating a WebTransport Stream on an HTTP/2
-   connection follows.  This example is intended to closely follow the
-   example in Section 5.1 of [RFC8441] to help illustrate the
-   differences defined in this document.  For brevity, these examples
-   omit the initial flow control limits (Section 4.3) that the endpoints
-   would also exchange to permit the streams and data shown.
-
-[[ From Client ]]                   [[ From Server ]]
-
-SETTINGS
-
-                                    SETTINGS
-                                    SETTINGS_ENABLE_CONNECT_PROTOCOL = 1
-                                    SETTINGS_WT_ENABLED = 1
-
-HEADERS + END_HEADERS
-Stream ID = 3
-:method = CONNECT
-:protocol = webtransport
-:scheme = https
-:path = /
-:authority = server.example.com
-origin: https://server.example.com
-
-                                    HEADERS + END_HEADERS
-                                    Stream ID = 3
-                                    :status = 200
-
-WT_STREAM
-Stream ID = 0
-WebTransport Data
-
-                                    WT_STREAM + FIN
-                                    Stream ID = 0
-                                    WebTransport Data
-
-WT_STREAM + FIN
-Stream ID = 0
-WebTransport Data
-
-   An example of the server initiating a WebTransport Stream follows.
-   The only difference here is the endpoint that sends the first
-   WT_STREAM capsule.
-
-[[ From Client ]]                   [[ From Server ]]
-
-SETTINGS
-
-                                    SETTINGS
-                                    SETTINGS_ENABLE_CONNECT_PROTOCOL = 1
-                                    SETTINGS_WT_ENABLED = 1
-
-HEADERS + END_HEADERS
-Stream ID = 3
-:method = CONNECT
-:protocol = webtransport
-:scheme = https
-:path = /
-:authority = server.example.com
-origin: https://server.example.com
-                                    HEADERS + END_HEADERS
-                                    Stream ID = 3
-                                    :status = 200
-
-                                    WT_STREAM
-                                    Stream ID = 1
-                                    WebTransport Data
-
-WT_STREAM + FIN
-Stream ID = 1
-WebTransport Data
-
-                                    WT_STREAM + FIN
-                                    Stream ID = 1
-                                    WebTransport Data
-
-9.  Considerations for Future Versions
+8.  Considerations for Future Versions
 
    Future versions of WebTransport that change the syntax of the CONNECT
    requests used to establish WebTransport sessions will need to modify
@@ -1369,7 +1290,7 @@ WebTransport Data
    offer multiple versions simultaneously (Section 9.1 of
    [WEBTRANSPORT-H3]).
 
-9.1.  Draft Versions
+8.1.  Draft Versions
 
    [[RFC editor: please remove this section before publication.]]
 
@@ -1377,7 +1298,7 @@ WebTransport Data
    to the wire format or to protocol behavior, uses a new codepoint for
    the SETTINGS_WT_ENABLED setting.
 
-10.  Security Considerations
+9.  Security Considerations
 
    WebTransport over HTTP/2 satisfies all of the security requirements
    imposed by [OVERVIEW] on WebTransport protocols, thus providing a
@@ -1426,14 +1347,14 @@ WebTransport Data
    as described in Section 4.  An endpoint MAY treat activity that is
    suspicious as a stream error or choose to close the connection.
 
-11.  IANA Considerations
+10.  IANA Considerations
 
-   This document registers an upgrade token (Section 11.1), new HTTP/2
-   settings (Section 11.2), HTTP/2 error codes (Section 11.3), new
-   capsules (Section 11.4), and the WebTransport-Init header field
-   (Section 11.5).
+   This document registers an upgrade token (Section 10.1), new HTTP/2
+   settings (Section 10.2), HTTP/2 error codes (Section 10.3), new
+   capsules (Section 10.4), and the WebTransport-Init header field
+   (Section 10.5).
 
-11.1.  Upgrade Token Registration
+10.1.  Upgrade Token Registration
 
    The following entry is added to the "Hypertext Transfer Protocol
    (HTTP) Upgrade Token Registry" registry established by Section 16.7
@@ -1448,7 +1369,7 @@ WebTransport Data
 
    Reference:  This document
 
-11.2.  HTTP/2 SETTINGS Parameter Registration
+10.2.  HTTP/2 SETTINGS Parameter Registration
 
    The following entries are added to the "HTTP/2 Settings" registry
    established by [HTTP2]:
@@ -1588,7 +1509,7 @@ WebTransport Data
 
    Specification:  This document
 
-11.3.  HTTP/2 Error Code Registration
+10.3.  HTTP/2 Error Code Registration
 
    The following entries are added to the "HTTP/2 Error Code" registry
    established by [HTTP2]:
@@ -1623,7 +1544,7 @@ WebTransport Data
 
    Reference:  Section 3.4
 
-11.4.  Capsule Types
+10.4.  Capsule Types
 
    The following entries are added to the "HTTP Capsule Types" registry
    established by [HTTP-DATAGRAM]:
@@ -1694,7 +1615,7 @@ WebTransport Data
       (mailto:webtransport@ietf.org)
    Notes:  None
 
-11.5.  HTTP Header Field Name
+10.5.  HTTP Header Field Name
 
    IANA will register the following entry in the "Hypertext Transfer
    Protocol (HTTP) Field Name Registry" maintained at
@@ -1711,9 +1632,9 @@ WebTransport Data
 
    Comments:  None
 
-12.  References
+11.  References
 
-12.1.  Normative References
+11.1.  Normative References
 
    [HTTP]     Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,
               Ed., "HTTP Semantics", STD 97, RFC 9110,
@@ -1735,9 +1656,9 @@ WebTransport Data
 
    [OVERVIEW] Kinnear, E. and V. Vasiliev, "The WebTransport Protocol
               Framework", Work in Progress, Internet-Draft, draft-ietf-
-              webtrans-overview-13, 6 July 2026,
+              webtrans-overview-14, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-
-              webtrans-overview-13>.
+              webtrans-overview-14>.
 
    [PARTIAL-RESET]
               Seemann, M. and K. Oku, "QUIC Stream Resets with Partial
@@ -1789,11 +1710,11 @@ WebTransport Data
    [WEBTRANSPORT-H3]
               Frindell, A., Kinnear, E., and V. Vasiliev, "WebTransport
               over HTTP/3", Work in Progress, Internet-Draft, draft-
-              ietf-webtrans-http3-16, 6 July 2026,
+              ietf-webtrans-http3-17, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-
-              webtrans-http3-16>.
+              webtrans-http3-17>.
 
-12.2.  Informative References
+11.2.  Informative References
 
    [DATAGRAM] Pauly, T., Kinnear, E., and D. Schinazi, "An Unreliable
               Datagram Extension to QUIC", RFC 9221,
@@ -1836,7 +1757,7 @@ Appendix A.  Use with Other HTTP Versions
 
    Extended CONNECT is defined for HTTP/2 in [RFC8441] and for HTTP/3 in
    [RFC9220].  Other HTTP versions that support Extended CONNECT can use
-   the "webtransport" upgrade token (Section 11.1) to establish capsule-
+   the "webtransport" upgrade token (Section 10.1) to establish capsule-
    based WebTransport sessions.
 
    The flow control SETTINGS defined in this document use the same
@@ -1869,28 +1790,28 @@ Index
       P
 
          PADDING  Section 6.1, Paragraph 1; Section 6.1, Paragraph 2;
-            Section 11.4, Paragraph 3.4.1
+            Section 10.4, Paragraph 3.4.1
 
       S
 
          SETTINGS_WT_INITIAL_MAX_DATA  Section 4.3.1, Paragraph 2.1.1;
-            Section 6.5, Paragraph 8; Section 11.2, Paragraph 4;
-            Section 11.2, Paragraph 6.2.1
+            Section 6.5, Paragraph 8; Section 10.2, Paragraph 4;
+            Section 10.2, Paragraph 6.2.1
          SETTINGS_WT_INITIAL_MAX_STREAM_DATA_BIDI_LOCAL  Section 4.3.1,
-            Paragraph 2.2.1; Section 6.6, Paragraph 8; Section 11.2,
-            Paragraph 10; Section 11.2, Paragraph 12.2.1
+            Paragraph 2.2.1; Section 6.6, Paragraph 8; Section 10.2,
+            Paragraph 10; Section 10.2, Paragraph 12.2.1
          SETTINGS_WT_INITIAL_MAX_STREAM_DATA_BIDI_REMOTE  Section 4.3.1,
-            Paragraph 2.2.1; Section 6.6, Paragraph 8; Section 11.2,
-            Paragraph 13; Section 11.2, Paragraph 15.2.1
+            Paragraph 2.2.1; Section 6.6, Paragraph 8; Section 10.2,
+            Paragraph 13; Section 10.2, Paragraph 15.2.1
          SETTINGS_WT_INITIAL_MAX_STREAM_DATA_UNI  Section 4.3.1,
-            Paragraph 2.2.1; Section 6.6, Paragraph 8; Section 11.2,
-            Paragraph 7; Section 11.2, Paragraph 9.2.1
+            Paragraph 2.2.1; Section 6.6, Paragraph 8; Section 10.2,
+            Paragraph 7; Section 10.2, Paragraph 9.2.1
          SETTINGS_WT_INITIAL_MAX_STREAMS_BIDI  Section 4.3.1, Paragraph
-            2.3.1; Section 6.7, Paragraph 12; Section 11.2, Paragraph
-            19; Section 11.2, Paragraph 21.2.1
+            2.3.1; Section 6.7, Paragraph 12; Section 10.2, Paragraph
+            19; Section 10.2, Paragraph 21.2.1
          SETTINGS_WT_INITIAL_MAX_STREAMS_UNI  Section 4.3.1, Paragraph
-            2.3.1; Section 6.7, Paragraph 12; Section 11.2, Paragraph
-            16; Section 11.2, Paragraph 18.2.1
+            2.3.1; Section 6.7, Paragraph 12; Section 10.2, Paragraph
+            16; Section 10.2, Paragraph 18.2.1
 
       W
 
@@ -1902,31 +1823,31 @@ Index
             2.1.1; Section 4.3.2, Paragraph 4; Section 4.4, Paragraph 1;
             Section 4.4, Paragraph 2; Section 6.5, Paragraph 1;
             Section 6.5, Paragraph 3; Section 6.5, Paragraph 6;
-            Section 6.5, Paragraph 7; Section 11.2, Paragraph 4
+            Section 6.5, Paragraph 7; Section 10.2, Paragraph 4
          WT_MAX_STREAM_DATA  Section 2, Paragraph 7; Section 4.3.1,
             Paragraph 2.2.1; Section 4.3.2, Paragraph 4; Section 4.4,
             Paragraph 1; Section 4.4, Paragraph 2; Section 6.6,
             Paragraph 1; Section 6.6, Paragraph 3; Section 6.6,
             Paragraph 6; Section 6.6, Paragraph 7; Section 6.6,
-            Paragraph 9; Section 11.2, Paragraph 7; Section 11.2,
-            Paragraph 10; Section 11.2, Paragraph 13; Section 11.4,
+            Paragraph 9; Section 10.2, Paragraph 7; Section 10.2,
+            Paragraph 10; Section 10.2, Paragraph 13; Section 10.4,
             Paragraph 11.4.1
          WT_MAX_STREAMS  Section 2, Paragraph 7; Section 4.2, Paragraph
             1; Section 4.3.1, Paragraph 2.3.1; Section 4.3.2, Paragraph
             4; Section 4.4, Paragraph 1; Section 4.4, Paragraph 2;
             Section 6.7, Paragraph 1; Section 6.7, Paragraph 2;
             Section 6.7, Paragraph 4; Section 6.7, Paragraph 10;
-            Section 6.7, Paragraph 11; Section 11.2, Paragraph 16;
-            Section 11.2, Paragraph 19
+            Section 6.7, Paragraph 11; Section 10.2, Paragraph 16;
+            Section 10.2, Paragraph 19
          WT_RESET_STREAM  Section 2, Paragraph 8; Section 6.2, Paragraph
             1; Section 6.2, Paragraph 2; Section 6.2, Paragraph 3;
             Section 6.2, Paragraph 5; Section 6.2, Paragraph 8;
             Section 6.3, Paragraph 5; Section 6.14, Paragraph 3;
-            Section 11.4, Paragraph 5.4.1
+            Section 10.4, Paragraph 5.4.1
          WT_STOP_SENDING  Section 2, Paragraph 8; Section 6.3, Paragraph
             1; Section 6.3, Paragraph 3; Section 6.3, Paragraph 5;
             Section 6.3, Paragraph 6; Section 6.6, Paragraph 9;
-            Section 11.4, Paragraph 7.4.1
+            Section 10.4, Paragraph 7.4.1
          WT_STREAM  Section 2, Paragraph 6; Section 5.1, Paragraph 2;
             Section 6.2, Paragraph 2; Section 6.2, Paragraph 3;
             Section 6.2, Paragraph 7; Section 6.4, Paragraph 1;
@@ -1934,11 +1855,11 @@ Index
             Section 6.4, Paragraph 5.4.1; Section 6.4, Paragraph 6;
             Section 6.4, Paragraph 7; Section 6.5, Paragraph 5;
             Section 6.6, Paragraph 5; Section 6.14, Paragraph 3;
-            Section 8, Paragraph 3; Section 11.4, Paragraph 9.4.1
+            Section 10.4, Paragraph 9.4.1
          WT_STREAM_DATA_BLOCKED  Section 2, Paragraph 7; Section 4.4,
             Paragraph 1; Section 4.4, Paragraph 2; Section 6.9,
             Paragraph 1; Section 6.9, Paragraph 4; Section 6.9,
-            Paragraph 6; Section 6.9, Paragraph 7; Section 11.4,
+            Paragraph 6; Section 6.9, Paragraph 7; Section 10.4,
             Paragraph 13.4.1
          WT_STREAMS_BLOCKED  Section 2, Paragraph 7; Section 4.4,
             Paragraph 1; Section 4.4, Paragraph 2; Section 6.10,

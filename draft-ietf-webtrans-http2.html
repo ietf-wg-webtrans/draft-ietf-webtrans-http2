@@ -1780,7 +1780,9 @@ control capsules" are <span id="iref-wt_max_data-23" class="iref"></span><a href
 or <span id="iref-wt_max_streams-34" class="iref"></span><a href="#WT_MAX_STREAMS" class="internal xref">WT_MAX_STREAMS</a> capsule; doing so could result in the sender being blocked
 for at least an entire round trip.  Endpoints SHOULD send flow control credit
 as they consume data or close streams (similar to the mechanism used in QUIC,
-see <span><a href="https://rfc-editor.org/rfc/rfc9000#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>).<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+see <span><a href="https://rfc-editor.org/rfc/rfc9000#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>).  Closing a stream does not always release
+everything an implementation maintains for it, so endpoints need to account for
+that state before granting more credit (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-webtrans-overview-14#section-6" class="relref">Section 6</a> of [<a href="#OVERVIEW" class="cite xref">OVERVIEW</a>]</span>).<a href="#section-4.4-2" class="pilcrow">¶</a></p>
 <p id="section-4.4-3">Because flow control in WebTransport is hop-by-hop and does not provide an
 end-to-end signal, intermediaries MUST consume flow control signals and express
 their own flow control limits to the next hop. The intermediary can send these
